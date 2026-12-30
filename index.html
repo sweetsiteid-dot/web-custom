@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Notes for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f1ece1;
+      --maroon: #690e16;
+      --maroon-hover: #7d151f;
+      --maroon-dark: #4c0910;
+      --cream: #faf5ef;
+      --white: #ffffff;
+      --shadow: 0 18px 42px rgba(76, 9, 16, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--maroon);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page.active {
+      display: flex;
+      animation: pageFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.38s ease;
+    }
+
+    /* =========================
+       HALAMAN 1: PIN LOCK
+       ========================= */
+    .pin-card {
+      width: 100%;
+      background: var(--maroon);
+      border-radius: 26px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .pin-photo-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--maroon-dark);
+    }
+
+    .pin-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pin-pad-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 4px 2px;
+    }
+
+    .pin-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 14px;
+      cursor: pointer;
+    }
+
+    .pin-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: transparent;
+      transition: background 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--white);
+      border-color: var(--white);
+      transform: scale(1.12);
+    }
+
+    .pin-dot.error {
+      border-color: #ffb8b8;
+      background: #ffb8b8;
+    }
+
+    .keypad {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .key-btn {
+      height: 36px;
+      border: none;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--maroon);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .key-btn:active {
+      transform: scale(0.92);
+      background: #f3e6e6;
+    }
+
+    .key-btn.zero {
+      grid-column: 2;
+    }
+
+    /* =========================
+       HALAMAN 2: MUSIK
+       ========================= */
+    .music-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--maroon);
+      text-align: center;
+      margin-bottom: 14px;
+      line-height: 1.45;
+      max-width: 380px;
+    }
+
+    .music-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--maroon);
+      border-radius: 26px;
+      padding: 14px 18px 14px 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .cover-wrap {
+      width: 104px;
+      height: 104px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--maroon-dark);
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .music-info {
+      flex: 1;
+      min-width: 0;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      gap: 3px;
+    }
+
+    .track-title {
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.82rem;
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--maroon);
+      display: grid;
+      place-items: center;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .play-btn:hover {
+      background: #f5e9e9;
+      transform: scale(1.06);
+    }
+
+    .play-btn:active {
+      transform: scale(0.94);
+    }
+
+    .audio-note {
+      margin-top: 8px;
+      min-height: 16px;
+      font-size: 0.74rem;
+      color: rgba(105, 14, 22, 0.72);
+      text-align: center;
+    }
+
+    /* =========================
+       TOMBOL NAV BULAT (< / >)
+       ========================= */
+    .circle-nav-btn {
+      margin-top: 14px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      transition: transform 0.16s ease, background 0.16s ease;
+      box-shadow: 0 8px 18px rgba(76, 9, 16, 0.18);
+    }
+
+    .circle-nav-btn:hover {
+      background: var(--maroon-hover);
+      transform: scale(1.08);
+    }
+
+    .circle-nav-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* =========================
+       PILL HEADER (HAL 3-6)
+       ========================= */
+    .pill-header {
+      width: 100%;
+      max-width: 420px;
+      background: var(--maroon);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(76, 9, 16, 0.12);
+    }
+
+    .pill-header.menu-pill {
+      max-width: 380px;
+    }
+
+    .pill-heart {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: var(--white);
+    }
+
+    /* =========================
+       HALAMAN 3: MENU UTAMA
+       ========================= */
+    .menu-buttons {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .menu-btn {
+      width: 58px;
+      height: 58px;
+      border: none;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      transition: transform 0.18s ease, background 0.18s ease;
+      box-shadow: 0 12px 24px rgba(76, 9, 16, 0.16);
+    }
+
+    .menu-btn:hover {
+      background: var(--maroon-hover);
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .menu-btn:active {
+      transform: scale(0.94);
+    }
+
+    .menu-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    /* =========================
+       HALAMAN 4 & 5: SURAT
+       ========================= */
+    .note-card {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 14px;
+      background: var(--maroon);
+      color: var(--cream);
+      border-radius: 24px;
+      padding: 26px 24px;
+      font-size: 0.9rem;
+      line-height: 1.68;
+      white-space: pre-line;
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+
+    /* =========================
+       HALAMAN 6: GRID 3x3 FOTO
+       ========================= */
+    .recap-card {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 14px;
+      background: var(--maroon);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .recap-tile {
+      position: relative;
+      border: none;
+      padding: 0;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--maroon-dark);
+      display: block;
+    }
+
+    .recap-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .recap-tile:hover img {
+      transform: scale(1.06);
+    }
+
+    /* =========================
+       FLOATING AUDIO BUTTON
+       ========================= */
+    .floating-audio {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 40;
+      border: none;
+      border-radius: 999px;
+      background: rgba(105, 14, 22, 0.92);
+      color: var(--white);
+      padding: 8px 13px;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(76, 9, 16, 0.18);
+    }
+
+    .floating-audio.visible {
+      display: inline-flex;
+    }
+
+    .bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--white);
+      border-radius: 99px;
+    }
+
+    .floating-audio.playing .bars span:nth-child(1) {
+      animation: barPulse 0.7s infinite ease-in-out;
+    }
+    .floating-audio.playing .bars span:nth-child(2) {
+      animation: barPulse 0.7s infinite ease-in-out 0.18s;
+    }
+    .floating-audio.playing .bars span:nth-child(3) {
+      animation: barPulse 0.7s infinite ease-in-out 0.36s;
+    }
+
+    @keyframes barPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 11px; }
+    }
+
+    /* =========================
+       LIGHTBOX PREVIEW FOTO
+       ========================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(28, 8, 10, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: pageFadeIn 0.22s ease;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 70vh;
+      border-radius: 20px;
+      object-fit: contain;
+      background: var(--maroon-dark);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lb-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-counter {
+      color: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 500;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* Responsif HP kecil */
+    @media (max-width: 360px) {
+      .pin-card {
+        padding: 14px;
+        gap: 12px;
+      }
+      .key-btn {
+        height: 32px;
+        font-size: 0.88rem;
+      }
+      .cover-wrap {
+        width: 84px;
+        height: 84px;
+      }
+      .note-card {
+        padding: 22px 18px;
+        font-size: 0.85rem;
+      }
+      .recap-card {
+        padding: 12px;
+      }
+      .recap-grid {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- File lagu lokal -->
+  <audio id="bgAudio" preload="auto" loop></audio>
+
+  <!-- Kontrol musik kecil (muncul setelah halaman musik) -->
+  <button id="floatingAudio" class="floating-audio" type="button" aria-label="Toggle musik">
+    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="floatingAudioText">Play</span>
+  </button>
+
+  <main class="stage">
+    <!-- 1. HALAMAN PIN -->
+    <section id="page-pin" class="page active" aria-label="Kunci PIN">
+      <div id="pinCard" class="pin-card">
+        <div class="pin-photo-wrap">
+          <img id="pinPhoto" alt="Foto utama" />
+        </div>
+        <div class="pin-pad-wrap">
+          <div id="pinDots" class="pin-dots" title="Ketuk untuk hapus input"></div>
+          <div id="keypad" class="keypad"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN MUSIK -->
+    <section id="page-music" class="page" aria-label="Pemutar lagu">
+      <p id="musicHeading" class="music-heading"></p>
+      <div class="music-card">
+        <div class="cover-wrap">
+          <img id="coverPhoto" alt="Cover lagu" />
+        </div>
+        <div class="music-info">
+          <div id="trackTitle" class="track-title"></div>
+          <div id="trackArtist" class="track-artist"></div>
+        </div>
+        <div class="music-action">
+          <button id="playBtn" class="play-btn" type="button" aria-label="Putar atau jeda lagu">
+            <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="audioNote" class="audio-note"></div>
+      <button class="circle-nav-btn" type="button" data-go="page-menu" aria-label="Lanjut ke menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- 3. HALAMAN MENU UTAMA -->
+    <section id="page-menu" class="page" aria-label="Menu utama">
+      <div class="pill-header menu-pill">
+        <span id="menuTitle"></span>
+        <svg class="pill-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+
+      <div class="menu-buttons">
+        <!-- Ikon 1: Pesan / Note 1 -->
+        <button class="menu-btn" type="button" data-go="page-note1" aria-label="Buka pesan pertama">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h3v3.5l4.2-3.5H20c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+          </svg>
+        </button>
+
+        <!-- Ikon 2: Hati / Note 2 -->
+        <button class="menu-btn" type="button" data-go="page-note2" aria-label="Buka pesan kedua">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+
+        <!-- Ikon 3: Kamera / Galeri -->
+        <button class="menu-btn" type="button" data-go="page-recap" aria-label="Buka galeri foto">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 3 7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN NOTE 1 -->
+    <section id="page-note1" class="page" aria-label="Surat pertama">
+      <div class="pill-header">
+        <span id="note1Title"></span>
+        <svg class="pill-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+      <div id="note1Body" class="note-card"></div>
+      <button class="circle-nav-btn" type="button" data-go="page-menu" aria-label="Kembali ke menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- 5. HALAMAN NOTE 2 -->
+    <section id="page-note2" class="page" aria-label="Surat kedua">
+      <div class="pill-header">
+        <span id="note2Title"></span>
+        <svg class="pill-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+      <div id="note2Body" class="note-card"></div>
+      <button class="circle-nav-btn" type="button" data-go="page-menu" aria-label="Kembali ke menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- 6. HALAMAN GALERI 3x3 -->
+    <section id="page-recap" class="page" aria-label="Galeri foto">
+      <div class="pill-header">
+        <span id="recapTitle"></span>
+        <svg class="pill-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+      <div class="recap-card">
+        <div id="recapGrid" class="recap-grid"></div>
+      </div>
+      <button class="circle-nav-btn" type="button" data-go="page-menu" aria-label="Kembali ke menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+    </section>
+  </main>
+
+  <!-- Lightbox Preview Foto -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" class="lightbox-img" alt="Foto diperbesar" />
+      <div class="lightbox-controls">
+        <button id="lbPrev" class="lb-btn" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+        <span id="lbCounter" class="lb-counter">1 / 9</span>
+        <button id="lbNext" class="lb-btn" type="button" aria-label="Foto berikutnya">&#8250;</button>
+        <button id="lbClose" class="lb-btn" type="button" aria-label="Tutup">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ======================================================
+       ATUR SEMUA KONTEN DI SINI (TINGGAL EDIT & SIMPAN)
+       ====================================================== */
+    const CONFIG = {
+      siteTitle: "Little Notes for You",
+      pin: "1234", // Ganti dengan PIN 4 digit pilihanmu
+      pinPhoto: "foto-pin.jpg",
+
+      music: {
+        heading: "Before you continue, press play on a song that feels like us.",
+        cover: "cover-lagu.jpg",
+        title: "Lilin Kecil",
+        artist: "Monica Christiana",
+        src: "lilin-kecil.mp3"
+      },
+
+      menuTitle: "Kept Safe, Just for You",
+
+      note1: {
+        title: "A Little Note for My Favorite Person",
+        body: `hai kamu,
+
+terima kasih ya sudah bertahan sejauh ini dan masih mau jadi tempat paling nyaman buat pulang. hal-hal kecil yang sering kamu lakukan—entah itu nanya kabar di tengah hari yang ramai atau bikin lelucon receh pas lagi capek—selalu berhasil bikin suasana jadi lebih ringan.
+
+aku mungkin belum selalu sempurna dalam menyusun kata, kadang juga masih suka ngambek nggak jelas atau kebanyakan mikir. terima kasih sudah sabar dan tetap tinggal dengan cara kamu yang hangat. semoga ke depannya kita punya lebih banyak alasan buat ketawa bareng dan lebih banyak cerita baru untuk disimpan. senang sekali bisa berjalan bareng kamu di sini.`
+      },
+
+      note2: {
+        title: "Still My Favorite Place",
+        body: `Out of all the noisy corners in the world, spending ordinary time with you somehow feels like the easiest place to breathe. You bring a steady kind of warmth into days that used to blur together, turning small routines into moments I actually look forward to.
+
+I hope you never forget how much gentleness you carry and how quietly bright you make everything around you. No matter how fast the seasons shift, I am glad I get to keep choosing you—today, next week, and for all the chapters still waiting ahead.`
+      },
+
+      recap: {
+        title: "Snapshots of Us",
+        photos: [
+          "foto1.jpg",
+          "foto2.jpg",
+          "foto3.jpg",
+          "foto4.jpg",
+          "foto5.jpg",
+          "foto6.jpg",
+          "foto7.jpg",
+          "foto8.jpg",
+          "foto9.jpg"
+        ]
+      }
+    };
+
+    /* ======================================================
+       INISIALISASI ELEMEN & FALLBACK GAMBAR
+       ====================================================== */
+    document.title = CONFIG.siteTitle;
+
+    function makePlaceholderSVG(label) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b222c"/>
+              <stop offset="100%" stop-color="#4c0910"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="400" fill="url(#g)"/>
+          <circle cx="200" cy="176" r="36" fill="rgba(255,255,255,0.16)"/>
+          <path d="M180 184l14-16 11 12 8-9 11 13h-44z" fill="rgba(255,255,255,0.68)"/>
+          <circle cx="190" cy="164" r="5" fill="rgba(255,255,255,0.68)"/>
+          <text x="200" y="246" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-family="sans-serif" font-size="18" font-weight="600">${label}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function bindImageWithFallback(imgEl, src, fallbackLabel) {
+      imgEl.addEventListener("error", () => {
+        imgEl.src = makePlaceholderSVG(fallbackLabel);
+      }, { once: true });
+      imgEl.src = src;
+    }
+
+    /* Isi Teks & Gambar */
+    bindImageWithFallback(document.getElementById("pinPhoto"), CONFIG.pinPhoto, "foto-pin.jpg");
+    bindImageWithFallback(document.getElementById("coverPhoto"), CONFIG.music.cover, "cover-lagu.jpg");
+
+    document.getElementById("musicHeading").textContent = CONFIG.music.heading;
+    document.getElementById("trackTitle").textContent = CONFIG.music.title;
+    document.getElementById("trackArtist").textContent = CONFIG.music.artist;
+    document.getElementById("menuTitle").textContent = CONFIG.menuTitle;
+    document.getElementById("note1Title").textContent = CONFIG.note1.title;
+    document.getElementById("note1Body").textContent = CONFIG.note1.body;
+    document.getElementById("note2Title").textContent = CONFIG.note2.title;
+    document.getElementById("note2Body").textContent = CONFIG.note2.body;
+    document.getElementById("recapTitle").textContent = CONFIG.recap.title;
+
+    /* ======================================================
+       NAVIGASI ANTAR HALAMAN
+       ====================================================== */
+    const pages = document.querySelectorAll(".page");
+    const floatingAudio = document.getElementById("floatingAudio");
+    let hasEnteredMusic = false;
+
+    function showPage(pageId) {
+      pages.forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add("active");
+
+      if (pageId === "page-music") hasEnteredMusic = true;
+      if (hasEnteredMusic && pageId !== "page-pin" && pageId !== "page-music") {
+        floatingAudio.classList.add("visible");
+      } else {
+        floatingAudio.classList.remove("visible");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showPage(btn.getAttribute("data-go"));
+      });
+    });
+
+    /* ======================================================
+       LOGIKA HALAMAN 1: KEYPAD PIN
+       ====================================================== */
+    const pinCard = document.getElementById("pinCard");
+    const pinDotsWrap = document.getElementById("pinDots");
+    const keypad = document.getElementById("keypad");
+    const pinLength = CONFIG.pin.length;
+    let enteredPin = "";
+    let isLocked = false;
+
+    const dotEls = [];
+    for (let i = 0; i < pinLength; i++) {
+      const dot = document.createElement("span");
+      dot.className = "pin-dot";
+      pinDotsWrap.appendChild(dot);
+      dotEls.push(dot);
+    }
+
+    function updateDots(isError = false) {
+      dotEls.forEach((dot, idx) => {
+        dot.classList.toggle("filled", !isError && idx < enteredPin.length);
+        dot.classList.toggle("error", isError);
+      });
+    }
+
+    function clearPin() {
+      enteredPin = "";
+      updateDots(false);
+    }
+
+    pinDotsWrap.addEventListener("click", () => {
+      if (!isLocked) clearPin();
+    });
+
+    function handleDigit(digit) {
+      if (isLocked || enteredPin.length >= pinLength) return;
+      enteredPin += digit;
+      updateDots(false);
+
+      if (enteredPin.length === pinLength) {
+        if (enteredPin === CONFIG.pin) {
+          isLocked = true;
+          setTimeout(() => {
+            showPage("page-music");
+            isLocked = false;
+            clearPin();
+          }, 220);
+        } else {
+          isLocked = true;
+          updateDots(true);
+          pinCard.classList.remove("shake");
+          void pinCard.offsetWidth;
+          pinCard.classList.add("shake");
+          setTimeout(() => {
+            clearPin();
+            isLocked = false;
+          }, 480);
+        }
+      }
+    }
+
+    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].forEach((num) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = num === "0" ? "key-btn zero" : "key-btn";
+      btn.textContent = num;
+      btn.setAttribute("aria-label", `Angka ${num}`);
+      btn.addEventListener("click", () => handleDigit(num));
+      keypad.appendChild(btn);
+    });
+
+    /* ======================================================
+       LOGIKA HALAMAN 2: PEMUTAR MUSIK
+       ====================================================== */
+    const bgAudio = document.getElementById("bgAudio");
+    const playBtn = document.getElementById("playBtn");
+    const playIcon = document.getElementById("playIcon");
+    const audioNote = document.getElementById("audioNote");
+    const floatingAudioText = document.getElementById("floatingAudioText");
+
+    bgAudio.src = CONFIG.music.src;
+
+    const ICON_PLAY = '<path d="M8 5.14v14l11-7-11-7z"/>';
+    const ICON_PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+
+    function syncAudioUI(playing) {
+      playIcon.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+      floatingAudio.classList.toggle("playing", playing);
+      floatingAudioText.textContent = playing ? "Pause" : "Play";
+    }
+
+    async function toggleAudio() {
+      if (bgAudio.paused) {
+        try {
+          await bgAudio.play();
+          audioNote.textContent = "";
+          syncAudioUI(true);
+        } catch (err) {
+          audioNote.textContent = "Pastikan file " + CONFIG.music.src + " ada di folder yang sama.";
+          syncAudioUI(false);
+        }
+      } else {
+        bgAudio.pause();
+        syncAudioUI(false);
+      }
+    }
+
+    playBtn.addEventListener("click", toggleAudio);
+    floatingAudio.addEventListener("click", toggleAudio);
+    bgAudio.addEventListener("pause", () => syncAudioUI(false));
+    bgAudio.addEventListener("play", () => syncAudioUI(true));
+
+    /* ======================================================
+       LOGIKA HALAMAN 6: GRID 3x3 & LIGHTBOX
+       ====================================================== */
+    const recapGrid = document.getElementById("recapGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lbCounter = document.getElementById("lbCounter");
+    const tileImgs = [];
+    let currentPhotoIdx = 0;
+
+    CONFIG.recap.photos.slice(0, 9).forEach((photoSrc, idx) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "recap-tile";
+      tile.setAttribute("aria-label", `Buka foto ${idx + 1}`);
+
+      const img = document.createElement("img");
+      img.alt = `Foto kenangan ${idx + 1}`;
+      bindImageWithFallback(img, photoSrc, photoSrc);
+
+      tile.appendChild(img);
+      tile.addEventListener("click", () => openLightbox(idx));
+      recapGrid.appendChild(tile);
+      tileImgs.push(img);
+    });
+
+    function renderLightbox() {
+      const activeImg = tileImgs[currentPhotoIdx];
+      lightboxImg.src = activeImg.currentSrc || activeImg.src;
+      lbCounter.textContent = `${currentPhotoIdx + 1} / ${tileImgs.length}`;
+    }
+
+    function openLightbox(idx) {
+      currentPhotoIdx = idx;
+      renderLightbox();
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    document.getElementById("lbPrev").addEventListener("click", () => {
+      currentPhotoIdx = (currentPhotoIdx - 1 + tileImgs.length) % tileImgs.length;
+      renderLightbox();
+    });
+
+    document.getElementById("lbNext").addEventListener("click", () => {
+      currentPhotoIdx = (currentPhotoIdx + 1) % tileImgs.length;
+      renderLightbox();
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+      if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+    });
+  </script>
+</body>
+</html>
